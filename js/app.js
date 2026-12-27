@@ -295,7 +295,9 @@
       case "code": {
         codeCounter += 1;
         const captionId = `code-cap-${codeCounter}`;
-        const highlighted = window.SQLKH_HIGHLIGHT ? window.SQLKH_HIGHLIGHT(block.code) : esc(block.code);
+        const highlighted = window.SQLKH_HIGHLIGHT
+          ? window.SQLKH_HIGHLIGHT(block.code, block.lang)
+          : esc(block.code);
         return `
           <figure class="code-figure">
             <div class="code-figure-header">
@@ -419,8 +421,8 @@
         <div class="hero-eyebrow">វគ្គសិក្សា T-SQL &amp; Database Engineering ពេញលេញ</div>
         <h1 class="hero-title">មេរៀន Microsoft SQL Server ពេញលេញ និងលម្អិតជាភាសាខ្មែរ</h1>
         <p class="hero-lead">
-          សិក្សាពីមូលដ្ឋានគ្រឹះ RDBMS, ការគាំទ្រអក្សរខ្មែរ Unicode (<code lang="en">NVARCHAR</code>), ការសរសេរ Query កម្រិតខ្ពស់,
-          Stored Procedures, Triggers, Transactions, Performance Tuning, Security, Backup &amp; Restore រហូតដល់គម្រោង POS ជាក់ស្តែង។
+          សិក្សាពីមូលដ្ឋានគ្រឹះ RDBMS, ការដំឡើងលើ Windows និង <strong>Docker / Docker Compose</strong>, ការគាំទ្រអក្សរខ្មែរ Unicode (<code lang="en">NVARCHAR</code>), ការសរសេរ Query កម្រិតខ្ពស់,
+          <strong>Window Functions</strong>, Stored Procedures, Triggers, Transactions, Performance Tuning, Security, Backup &amp; Restore រហូតដល់គម្រោង POS ជាក់ស្តែង។
         </p>
         <div class="hero-actions">
           <a href="#lesson/${nextUnfinished.id}" class="btn btn-primary">${esc(primaryCtaLabel)}</a>

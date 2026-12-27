@@ -6,7 +6,7 @@
     id: "part-1",
     partNumber: "ផ្នែកទី ១",
     title: "មូលដ្ឋានគ្រឹះនៃ MS SQL Server",
-    description: "ស្វែងយល់ពីប្រព័ន្ធមូលដ្ឋានទិន្នន័យ ស្ថាបត្យកម្ម SQL Server ការដំឡើង ការប្រើប្រាស់ SSMS និងប្រភេទទិន្នន័យរួមទាំងការគាំទ្រអក្សរខ្មែរ Unicode។",
+    description: "ស្វែងយល់ពីប្រព័ន្ធមូលដ្ឋានទិន្នន័យ ស្ថាបត្យកម្ម SQL Server ការដំឡើងលើ Windows និង Docker/Docker Compose, SSMS និងប្រភេទទិន្នន័យរួមទាំងការគាំទ្រអក្សរខ្មែរ Unicode។",
     lessons: [
       {
         id: "01-intro-sql-server",
@@ -358,10 +358,253 @@ GO`
         ]
       },
       {
-        id: "03-data-types-unicode",
+        id: "03-docker-sql-server",
         number: 3,
+        shortTitle: "ដំឡើង MS SQL Server ជាមួយ Docker",
+        title: "មេរៀនទី ៣៖ ការដំឡើង និងដំណើរការ MS SQL Server ជាមួយ Docker & Docker Compose",
+        level: "កម្រិតមូលដ្ឋាន",
+        duration: "២៥ នាទី",
+        summary: "រៀនដំណើរការ Microsoft SQL Server 2022 លើ Docker ក្នុងរយៈពេលប៉ុន្មានវិនាទី ប្រើបានទាំង Windows, macOS (រួមទាំង Apple Silicon) និង Linux ជាមួយ Persistent Volumes, Docker Compose, sqlcmd និង Backup/Restore។",
+        objectives: [
+          "យល់ពីអត្ថប្រយោជន៍ និងរចនាសម្ព័ន្ធ SQL Server Container (Port Mapping & Persistent Volume)",
+          "ដំណើរការ SQL Server 2022 Container ដោយពាក្យបញ្ជា docker run និងការកំណត់ Environment Variables",
+          "រៀបចំ docker-compose.yml សម្រាប់គម្រោងក្រុមការងារ រួមមាន Healthcheck និងម៉ោងកម្ពុជា (Asia/Phnom_Penh)",
+          "ចូលប្រើ sqlcmd ក្នុង Container, ចម្លងឯកសារ .sql/.bak ដោយ docker cp និងដោះស្រាយបញ្ហាញឹកញាប់"
+        ],
+        sections: [
+          {
+            id: "why-docker-sql",
+            heading: "១. ហេតុអ្វីអ្នកអភិវឌ្ឍន៍និយមប្រើ Docker សម្រាប់ MS SQL Server?",
+            blocks: [
+              {
+                type: "p",
+                html: "ការដំឡើង MS SQL Server ផ្ទាល់លើ Windows អាចចំណាយពេលយូរ ធ្ងន់ម៉ាស៊ីន និងមិនអាចដំឡើងផ្ទាល់លើ macOS បានឡើយ។ <strong>Docker</strong> ដោះស្រាយបញ្ហាទាំងអស់នេះដោយដំណើរការ SQL Server នៅក្នុង <strong>Container</strong> ដាច់ដោយឡែកមួយ ដែលអាចបើក បិទ ឬលុបចោលបានយ៉ាងស្អាតដោយមិនប៉ះពាល់ប្រព័ន្ធប្រតិបត្តិការដើម។"
+              },
+              {
+                type: "diagram",
+                caption: "ស្ថាបត្យកម្ម MS SQL Server ក្នុង Docker Container (Port 1433 & Persistent Volume)",
+                svg: `<svg viewBox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ដ្យាក្រាម MS SQL Server ក្នុង Docker">
+                  <defs>
+                    <marker id="arrowDocker" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+                    </marker>
+                  </defs>
+                  <g fill="none" stroke="currentColor" stroke-width="1.6" style="color: var(--text-secondary)">
+                    <!-- Host Client -->
+                    <rect x="16" y="45" width="168" height="122" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+                    <text x="100" y="78" text-anchor="middle" fill="var(--text-primary)" font-weight="700" font-size="13.5" stroke="none">Host Machine</text>
+                    <text x="100" y="102" text-anchor="middle" fill="var(--text-secondary)" font-size="12" stroke="none">SSMS / VS Code / App</text>
+                    <text x="100" y="126" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700" stroke="none">localhost,1433</text>
+                    <text x="100" y="148" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">User: sa</text>
+
+                    <line x1="184" y1="106" x2="236" y2="106" marker-end="url(#arrowDocker)"/>
+                    <text x="210" y="92" text-anchor="middle" fill="var(--text-muted)" font-size="10" stroke="none">1433:1433</text>
+
+                    <!-- Docker Container -->
+                    <rect x="240" y="20" width="266" height="172" rx="12" fill="var(--teal-soft)" stroke="var(--teal)"/>
+                    <text x="373" y="46" text-anchor="middle" fill="var(--teal)" font-weight="700" font-size="14" stroke="none">Docker Container (sqlserver-kh)</text>
+                    <rect x="260" y="62" width="226" height="34" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                    <text x="373" y="84" text-anchor="middle" fill="var(--text-primary)" font-size="12" stroke="none">mcr.microsoft.com/mssql/server:2022</text>
+                    <rect x="260" y="104" width="226" height="32" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                    <text x="373" y="124" text-anchor="middle" fill="var(--text-primary)" font-size="12" stroke="none">SQL Server Engine (Port 1433)</text>
+                    <rect x="260" y="144" width="226" height="32" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                    <text x="373" y="164" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5" stroke="none">Data Path: /var/opt/mssql</text>
+
+                    <line x1="506" y1="106" x2="554" y2="106" marker-end="url(#arrowDocker)"/>
+
+                    <!-- Persistent Volume -->
+                    <rect x="558" y="45" width="186" height="122" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+                    <text x="651" y="78" text-anchor="middle" fill="var(--accent)" font-weight="700" font-size="13.5" stroke="none">Docker Volume</text>
+                    <text x="651" y="102" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="600" stroke="none">sqlkh_data</text>
+                    <text x="651" y="124" text-anchor="middle" fill="var(--text-secondary)" font-size="11.5" stroke="none">រក្សាទុក .mdf / .ldf អចិន្ត្រៃយ៍</text>
+                    <text x="651" y="146" text-anchor="middle" fill="var(--text-muted)" font-size="11" stroke="none">ទោះលុប Container ក៏មិនបាត់ DB!</text>
+                  </g>
+                </svg>`
+              },
+              {
+                type: "ul",
+                items: [
+                  "<strong>ប្រើបានគ្រប់ប្រព័ន្ធប្រតិបត្តិការ៖</strong> Windows, macOS (Intel &amp; Apple Silicon M1–M4) និង Linux។",
+                  "<strong>បើកដំណើរការត្រឹម ១០ វិនាទី៖</strong> មិនបាច់ចុច Next ច្រើនដំណាក់កាលដូច Installer ឡើយ។",
+                  "<strong>ដាក់ច្រើន Version លើម៉ាស៊ីនតែមួយ៖</strong> ឧ. SQL Server 2019 លើ Port <code>1433</code> និង SQL Server 2022 លើ Port <code>1434</code>។",
+                  "<strong>បរិស្ថានដូចគ្នា ១០០% ក្នុងក្រុមការងារ៖</strong> ប្រើឯកសារ <code>docker-compose.yml</code> តែមួយ សមាជិកគ្រប់គ្នាទទួលបាន Database ដូចគ្នា។"
+                ]
+              }
+            ]
+          },
+          {
+            id: "docker-run-quickstart",
+            heading: "២. ដំណើរការ SQL Server 2022 ភ្លាមៗដោយ docker run",
+            blocks: [
+              {
+                type: "p",
+                html: "ដំបូងសូមដំឡើង <strong>Docker Desktop</strong> (លើ Windows/macOS) ឬ <strong>Docker Engine</strong> (លើ Linux) ដោយធានាថា Docker មាន RAM យ៉ាងតិច <strong>2 GB</strong>។ បន្ទាប់មកបើក Terminal រួចរត់ពាក្យបញ្ជាខាងក្រោម៖"
+              },
+              {
+                type: "code",
+                caption: "ទាញយក Image និងបង្កើត SQL Server 2022 Container ជាមួយ Named Volume",
+                lang: "Bash",
+                code: `# ១. ទាញយក Microsoft SQL Server 2022 Official Image
+docker pull mcr.microsoft.com/mssql/server:2022-latest
+
+# ២. បង្កើត និងដំណើរការ Container ដោយភ្ជាប់ Volume ការពារកុំឱ្យបាត់ទិន្នន័យ
+docker run -d \\
+  --name sqlserver-kh \\
+  -e "ACCEPT_EULA=Y" \\
+  -e "MSSQL_SA_PASSWORD=KhmerSql@2026Strong!" \\
+  -e "MSSQL_PID=Developer" \\
+  -e "TZ=Asia/Phnom_Penh" \\
+  -p 1433:1433 \\
+  -v sqlkh_data:/var/opt/mssql \\
+  --restart unless-stopped \\
+  mcr.microsoft.com/mssql/server:2022-latest
+
+# ៣. ពិនិត្យស្ថានភាព Container និង Logs
+docker ps
+docker logs -f sqlserver-kh`
+              },
+              {
+                type: "table",
+                caption: "ការពន្យល់ Environment Variables និង Flags សំខាន់ៗ",
+                headers: ["ជម្រើស (Flag / Env)", "តម្លៃឧទាហរណ៍", "អត្ថន័យ"],
+                rows: [
+                  ["<code>ACCEPT_EULA</code>", "<code>Y</code>", "យល់ព្រមលក្ខខណ្ឌប្រើប្រាស់ Microsoft (ចាំបាច់ត្រូវដាក់)"],
+                  ["<code>MSSQL_SA_PASSWORD</code>", "<code>KhmerSql@2026Strong!</code>", "ពាក្យសម្ងាត់គណនី <code>sa</code> (យ៉ាងតិច 8 តួ មានអក្សរធំ តូច លេខ និងនិមិត្តសញ្ញា)"],
+                  ["<code>MSSQL_PID</code>", "<code>Developer</code> ឬ <code>Express</code>", "ជ្រើសរើស Edition (Developer ឥតគិតថ្លៃ និងមានមុខងារពេញលេញ)"],
+                  ["<code>TZ</code>", "<code>Asia/Phnom_Penh</code>", "កំណត់ម៉ោងប្រព័ន្ធឱ្យត្រូវនឹងម៉ោងកម្ពុជា (UTC+7)"],
+                  ["<code>-p 1433:1433</code>", "HostPort:ContainerPort", "ភ្ជាប់ Port 1433 ម៉ាស៊ីនយើងទៅកាន់ Port 1433 ក្នុង Container"],
+                  ["<code>-v sqlkh_data:/var/opt/mssql</code>", "Named Volume", "រក្សាទុកឯកសារ <code>.mdf/.ldf</code> ក្រៅ Container ដើម្បីកុំឱ្យបាត់ពេល Upgrade"]
+                ]
+              },
+              {
+                type: "callout",
+                variant: "warning",
+                title: "សំខាន់សម្រាប់អ្នកប្រើ macOS Apple Silicon (M1 / M2 / M3 / M4)",
+                html: "<p>Image <code>mssql/server:2022-latest</code> ត្រូវបានបង្កើតសម្រាប់ <code>linux/amd64</code>។ នៅលើ Mac Apple Silicon សូមបើកជម្រើស <strong>Use Rosetta for x86_64/amd64 emulation</strong> នៅក្នុង Docker Desktop Settings (ឬប្រើ OrbStack) ហើយបន្ថែម <code>--platform linux/amd64</code> នៅក្នុងពាក្យបញ្ជា <code>docker run</code> ឬ <code>platform: linux/amd64</code> ក្នុង <code>docker-compose.yml</code>។</p>"
+              }
+            ]
+          },
+          {
+            id: "docker-compose-setup",
+            heading: "៣. ការរៀបចំបែបវិជ្ជាជីវៈដោយ Docker Compose",
+            blocks: [
+              {
+                type: "p",
+                html: "ជំនួសឱ្យការចងចាំពាក្យបញ្ជា <code>docker run</code> វែងៗ ក្នុងគម្រោងការងារពិតយើងបង្កើតឯកសារ <code>docker-compose.yml</code> និង <code>.env</code> ដើម្បីបើកបិទដោយពាក្យបញ្ជាតែមួយម៉ាត់ <code>docker compose up -d</code>៖"
+              },
+              {
+                type: "code",
+                caption: "ឯកសារ docker-compose.yml ពេញលេញជាមួយ Volumes, Backup Mount និង Healthcheck",
+                lang: "YAML",
+                code: `services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver-kh
+    platform: linux/amd64   # ជួយឱ្យរត់បានរលូនលើ Mac Apple Silicon (M1-M4)
+    restart: unless-stopped
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "\${MSSQL_SA_PASSWORD:-KhmerSql@2026Strong!}"
+      MSSQL_AGENT_ENABLED: "true"   # បើក SQL Server Agent សម្រាប់ Scheduled Jobs
+      TZ: "Asia/Phnom_Penh"
+    volumes:
+      - sqlkh_data:/var/opt/mssql
+      - ./backups:/var/opt/mssql/backup   # ភ្ជាប់ Folder backups ពីម៉ាស៊ីនផ្ទាល់
+      - ./scripts:/scripts                # ដាក់ឯកសារ .sql សម្រាប់រត់ Init
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \\"$$MSSQL_SA_PASSWORD\\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  sqlkh_data:`
+              },
+              {
+                type: "code",
+                caption: "ពាក្យបញ្ជាគ្រប់គ្រងប្រចាំថ្ងៃជាមួយ Docker Compose",
+                lang: "Bash",
+                code: `# ចាប់ផ្តើម SQL Server នៅផ្ទៃខាងក្រោយ (Detached mode)
+docker compose up -d
+
+# មើលស្ថានភាព (រួមទាំង Healthcheck status: healthy)
+docker compose ps
+
+# បញ្ឈប់ Container (ទិន្នន័យក្នុង Volume នៅរក្សាដដែល)
+docker compose stop
+
+# បញ្ឈប់ និងលុប Container (រក្សាទិន្នន័យ Volume ដដែល)
+docker compose down
+
+# ប្រយ័ត្ន! បន្ថែម -v នឹងលុបទាំង Volume (បាត់ Database ទាំងអស់!)
+# docker compose down -v`
+              }
+            ]
+          },
+          {
+            id: "docker-sqlcmd-backup",
+            heading: "៤. ការប្រើ sqlcmd, រត់ Script និង Backup/Restore ក្នុង Docker",
+            blocks: [
+              {
+                type: "p",
+                html: "បន្ទាប់ពី Container មានស្ថានភាព <code>healthy</code> អ្នកអាចតភ្ជាប់ពី <strong>SSMS / VS Code / Azure Data Studio</strong> ដោយប្រើ Server: <code>localhost,1433</code>, Login: <code>sa</code>, Password: <code>KhmerSql@2026Strong!</code> (និងធីក <strong>Trust Server Certificate</strong>) ឬរត់ <code>sqlcmd</code> ផ្ទាល់ក្នុង Container៖"
+              },
+              {
+                type: "code",
+                caption: "រត់ Query, រត់ឯកសារ .sql និង Backup/Restore តាមរយៈ Docker CLI",
+                lang: "Bash",
+                code: `# ១. ចូលប្រើ Interactive sqlcmd ក្នុង Container (សម្គាល់ -C សម្រាប់ Trust Certificate)
+docker exec -it sqlserver-kh /opt/mssql-tools18/bin/sqlcmd \\
+  -S localhost -U sa -P "KhmerSql@2026Strong!" -C
+
+# ២. រត់ឯកសារ Script បង្កើត Database ShopKH ពីម៉ាស៊ីនយើងចូល Container
+docker cp ./shopkh-init.sql sqlserver-kh:/tmp/shopkh-init.sql
+docker exec -it sqlserver-kh /opt/mssql-tools18/bin/sqlcmd \\
+  -S localhost -U sa -P "KhmerSql@2026Strong!" -C -i /tmp/shopkh-init.sql
+
+# ៣. ធ្វើ Backup Database ShopKH ទៅកាន់ Folder ./backups លើម៉ាស៊ីនយើង
+docker exec -it sqlserver-kh /opt/mssql-tools18/bin/sqlcmd \\
+  -S localhost -U sa -P "KhmerSql@2026Strong!" -C \\
+  -Q "BACKUP DATABASE [ShopKH] TO DISK = N'/var/opt/mssql/backup/ShopKH.bak' WITH INIT, COMPRESSION, STATS = 10"`
+              },
+              {
+                type: "callout",
+                variant: "tip",
+                title: "ដោះស្រាយបញ្ហា ៣ ដែលជួបញឹកញាប់បំផុតពេលរត់ SQL Server លើ Docker",
+                html: "<p><strong>១. Container បិទខ្លួនឯងភ្លាមៗ (Exited 1)៖</strong> ពិនិត្យ <code>docker logs sqlserver-kh</code> — ភាគច្រើនមកពី Password មិនគ្រប់លក្ខខណ្ឌរឹងមាំ ឬ RAM របស់ Docker តិចជាង 2 GB។<br><strong>២. Error Port 1433 already allocated៖</strong> មាន SQL Server ផ្សេងកំពុងប្រើ Port 1433 ហើយ → ប្តូរទៅ <code>-p 1434:1433</code> រួចតភ្ជាប់តាម <code>localhost,1434</code>។<br><strong>៣. Error SSL Certificate chain was issued by an authority that is not trusted៖</strong> នៅក្នុង <code>sqlcmd</code> ត្រូវដាក់ Flag <code>-C</code> ឬនៅក្នុង Connection String ដាក់ <code>TrustServerCertificate=True</code>។</p>"
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            question: "ហេតុអ្វីបានជាការភ្ជាប់ Docker Volume (-v sqlkh_data:/var/opt/mssql) មានសារៈសំខាន់ខ្លាំងសម្រាប់ SQL Server Container?",
+            options: [
+              "ដើម្បីបង្កើនល្បឿន Internet ពេលទាញ Image",
+              "ដើម្បីរក្សាទុកឯកសារ Database (.mdf/.ldf) អចិន្ត្រៃយ៍នៅខាងក្រៅ Container កុំឱ្យបាត់ទិន្នន័យពេលលុប ឬបង្កើត Container ឡើងវិញ",
+              "ដើម្បីប្តូរ Port ពី 1433 ទៅ 8080",
+              "ដើម្បីបិទការផ្ទៀងផ្ទាត់ពាក្យសម្ងាត់ sa"
+            ],
+            answerIndex: 1,
+            explanation: "ទិន្នន័យក្នុង Container ជាទិន្នន័យបណ្តោះអាសន្ន។ ការភ្ជាប់ Named Volume ទៅ /var/opt/mssql ធានាថាឯកសារ Database និង Logs នៅតែរក្សាទុកពេញលេញ ទោះបីអ្នក Upgrade ឬលុប Container ចោលក៏ដោយ។"
+          },
+          {
+            question: "ពេលប្រើ /opt/mssql-tools18/bin/sqlcmd ក្នុង SQL Server 2022 Container តើ Flag ណាមួយជួយជៀសវាងកំហុស Self-signed SSL Certificate?",
+            options: ["-F", "-C", "-X", "-Z"],
+            answerIndex: 1,
+            explanation: "sqlcmd v18 បើក Encryption ជាលំនាំដើម។ ការបន្ថែម Flag -C (Trust Server Certificate) អនុញ្ញាតឱ្យតភ្ជាប់ទៅ SQL Server Container ក្នុងបរិស្ថាន Dev/Local បានភ្លាមៗ។"
+          }
+        ]
+      },
+      {
+        id: "04-data-types-unicode",
+        number: 4,
         shortTitle: "ប្រភេទទិន្នន័យ និងអក្សរខ្មែរ Unicode",
-        title: "មេរៀនទី ៣៖ ប្រភេទទិន្នន័យ (Data Types) និងការគាំទ្រអក្សរខ្មែរ Unicode",
+        title: "មេរៀនទី ៤៖ ប្រភេទទិន្នន័យ (Data Types) និងការគាំទ្រអក្សរខ្មែរ Unicode",
         level: "កម្រិតមូលដ្ឋាន",
         duration: "២០ នាទី",
         summary: "ស្គាល់ប្រភេទទិន្នន័យសំខាន់ៗទាំងអស់ក្នុង SQL Server និងដំណោះស្រាយត្រឹមត្រូវដើម្បីរក្សាទុកអក្សរខ្មែរកុំឱ្យចេញសញ្ញាសួរ (???)។",

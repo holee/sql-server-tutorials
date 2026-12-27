@@ -9,10 +9,10 @@
     description: "រៀនបង្កើត Database, Schema, Table, ការដាក់លក្ខខណ្ឌ Constraints, Normalization (1NF–3NF) និងការបញ្ចូល កែប្រែ លុបទិន្នន័យ។",
     lessons: [
       {
-        id: "04-ddl-databases-tables",
-        number: 4,
+        id: "05-ddl-databases-tables",
+        number: 5,
         shortTitle: "ការគ្រប់គ្រង Database និង Table (DDL)",
-        title: "មេរៀនទី ៤៖ ការគ្រប់គ្រង Database និង Table (DDL)",
+        title: "មេរៀនទី ៥៖ ការគ្រប់គ្រង Database និង Table (DDL)",
         level: "កម្រិតមូលដ្ឋាន",
         duration: "២០ នាទី",
         summary: "យល់ពីក្រុមពាក្យបញ្ជា SQL ទាំង ៥, ការប្រើ CREATE/ALTER/DROP សម្រាប់ Database, Schema និង Table ព្រមទាំងភាពខុសគ្នារវាង DELETE, TRUNCATE និង DROP។",
@@ -129,10 +129,10 @@ DROP TABLE IF EXISTS hr.OldTempEmployees;`
         ]
       },
       {
-        id: "05-constraints-normalization",
-        number: 5,
+        id: "06-constraints-normalization",
+        number: 6,
         shortTitle: "Constraints, Keys និង Normalization",
-        title: "មេរៀនទី ៥៖ លក្ខខណ្ឌតឹងរ៉ឹងលើទិន្នន័យ (Constraints) និង Normalization",
+        title: "មេរៀនទី ៦៖ លក្ខខណ្ឌតឹងរ៉ឹងលើទិន្នន័យ (Constraints) និង Normalization",
         level: "កម្រិតមូលដ្ឋាន",
         duration: "២៥ នាទី",
         summary: "ធានាភាពត្រឹមត្រូវនៃទិន្នន័យ (Data Integrity) ដោយប្រើ Primary Key, Foreign Key, Unique, Check, Default និងរៀនរចនាតារាងតាមស្តង់ដារ 1NF, 2NF, 3NF។",
@@ -290,10 +290,10 @@ DROP TABLE IF EXISTS hr.OldTempEmployees;`
         ]
       },
       {
-        id: "06-dml-insert-update-delete-merge",
-        number: 6,
+        id: "07-dml-insert-update-delete-merge",
+        number: 7,
         shortTitle: "INSERT, UPDATE, DELETE និង MERGE",
-        title: "មេរៀនទី ៦៖ ការបញ្ចូល កែប្រែ និងលុបទិន្នន័យ (DML)",
+        title: "មេរៀនទី ៧៖ ការបញ្ចូល កែប្រែ និងលុបទិន្នន័យ (DML)",
         level: "កម្រិតមូលដ្ឋាន",
         duration: "២០ នាទី",
         summary: "រៀនប្រើ INSERT (Single/Multi-row/OUTPUT), UPDATE ដោយសុវត្ថិភាព, UPDATE ជាមួយ JOIN, Soft Delete និង MERGE (Upsert)។",

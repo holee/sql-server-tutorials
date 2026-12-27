@@ -6,13 +6,13 @@
     id: "part-6",
     partNumber: "ផ្នែកទី ៦",
     title: "គម្រោងជាក់ស្តែង និងឯកសារយោងរហ័ស (Capstone & Cheat Sheet)",
-    description: "ផ្គុំជំនាញទាំងអស់ពីមេរៀនទី ១ ដល់ ១៧ បង្កើតប្រព័ន្ធ Checkout/POS ជាក់ស្តែងជាមួយ Transaction, របាយការណ៍អាជីវកម្ម និងតារាងសង្ខេបពាក្យបញ្ជា T-SQL ទាំងអស់។",
+    description: "ផ្គុំជំនាញទាំងអស់ពីមេរៀនទី ១ ដល់ ១៩ បង្កើតប្រព័ន្ធ Checkout/POS ជាក់ស្តែងជាមួយ Transaction, របាយការណ៍អាជីវកម្ម និងតារាងសង្ខេបពាក្យបញ្ជា T-SQL និង Docker។",
     lessons: [
       {
-        id: "18-capstone-pos-and-cheatsheet",
-        number: 18,
+        id: "20-capstone-pos-and-cheatsheet",
+        number: 20,
         shortTitle: "គម្រោង POS ជាក់ស្តែង & T-SQL Cheat Sheet",
-        title: "មេរៀនទី ១៨៖ គម្រោងជាក់ស្តែង (ប្រព័ន្ធលក់ POS) និងតារាងសង្ខេប T-SQL",
+        title: "មេរៀនទី ២០៖ គម្រោងជាក់ស្តែង (ប្រព័ន្ធលក់ POS) និងតារាងសង្ខេប T-SQL",
         level: "គម្រោងជាក់ស្តែង",
         duration: "៣៥ នាទី",
         summary: "បង្កើត Stored Procedure ចេញវិក្កយបត្រ POS ពេញលេញដោយប្រើ Table-Valued Parameter, Transaction, កាត់ស្តុកដោយសុវត្ថិភាព, របាយការណ៍ BI និង T-SQL Quick Reference Cheat Sheet។",
@@ -189,18 +189,20 @@ ORDER BY YearMonth;`
                   ["<strong>Joins</strong>", "<code>INNER / LEFT / RIGHT / FULL / CROSS JOIN</code>", "ភ្ជាប់ទិន្នន័យពីច្រើនតារាង"],
                   ["<strong>Grouping</strong>", "<code>GROUP BY ... HAVING ... ROLLUP</code>", "សរុបទិន្នន័យតាមក្រុម និងច្រោះក្រុម"],
                   ["<strong>CTE</strong>", "<code>WITH CteName AS (SELECT ...) SELECT ...</code>", "បំបែក Query ស្មុគស្មាញឱ្យងាយអាន"],
-                  ["<strong>Window</strong>", "<code>ROW_NUMBER() / SUM() OVER (PARTITION BY ... ORDER BY ...)</code>", "ចំណាត់ថ្នាក់ Running Total និង LAG/LEAD"],
+                  ["<strong>Window Ranking</strong>", "<code>ROW_NUMBER() / DENSE_RANK() / NTILE(n) OVER (PARTITION BY ... ORDER BY ...)</code>", "ចំណាត់ថ្នាក់ Top-N per Group និងលុបទិន្នន័យស្ទួន"],
+                  ["<strong>Window Frame &amp; BI</strong>", "<code>LAG / LEAD / SUM() OVER (... ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code>", "Running Total, Moving Average និងប្រៀបធៀបតាមពេលវេលា"],
                   ["<strong>Programmability</strong>", "<code>VIEW, PROCEDURE, FUNCTION, TRIGGER</code>", "រៀបចំ Logic និង Automation ក្នុង DB"],
                   ["<strong>Transaction</strong>", "<code>SET XACT_ABORT ON; BEGIN TRAN ... COMMIT / ROLLBACK</code>", "ធានា ACID និងសុវត្ថិភាពហិរញ្ញវត្ថុ"],
                   ["<strong>Performance</strong>", "<code>CREATE INDEX ... INCLUDE (...)</code>, <code>SET STATISTICS IO ON</code>", "បង្កើនល្បឿនស្វែងរក និងវិភាគ Query"],
                   ["<strong>Security</strong>", "<code>CREATE LOGIN / USER / ROLE</code>, <code>GRANT / DENY</code>", "គ្រប់គ្រងសិទ្ធិតាម Least Privilege"],
-                  ["<strong>Backup</strong>", "<code>BACKUP DATABASE / LOG</code>, <code>RESTORE ... STOPAT</code>", "បម្រុងទុក និងស្តារទិន្នន័យដល់វិនាទីជាក់លាក់"]
+                  ["<strong>Backup</strong>", "<code>BACKUP DATABASE / LOG</code>, <code>RESTORE ... STOPAT</code>", "បម្រុងទុក និងស្តារទិន្នន័យដល់វិនាទីជាក់លាក់"],
+                  ["<strong>Docker</strong>", "<code>docker compose up -d</code>, <code>docker exec -it ... sqlcmd -C</code>", "ដំណើរការ SQL Server 2022 លើ Container ជាមួយ Volume"]
                 ]
               },
               {
                 type: "callout",
                 variant: "tip",
-                title: "អបអរសាទរ! អ្នកបានបញ្ចប់មេរៀន MS SQL Server ទាំង ១៨ មេរៀន!",
+                title: "អបអរសាទរ! អ្នកបានបញ្ចប់មេរៀន MS SQL Server ទាំង ២០ មេរៀន!",
                 html: "<p>ដើម្បីកាន់តែស្ទាត់ជំនាញ សូមសាកល្បងពង្រីកគម្រោង <code>ShopKH</code> បន្ថែមតារាង <strong>Suppliers (អ្នកផ្គត់ផ្គង់)</strong>, <strong>PurchaseOrders (ការបញ្ជាទិញចូលស្តុក)</strong> និងសរសេររបាយការណ៍គណនាប្រាក់ចំណេញ (Profit = SellingPrice - CostPrice) ដោយខ្លួនឯង។</p>"
               }
             ]

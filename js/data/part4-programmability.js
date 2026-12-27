@@ -9,10 +9,10 @@
     description: "រៀនបង្កើត Views, អថេរ និងរង្វិលជុំ, Stored Procedures, User-Defined Functions, Triggers, Transactions (ACID) និងការគ្រប់គ្រង Concurrency/Deadlocks។",
     lessons: [
       {
-        id: "11-views",
-        number: 11,
+        id: "13-views",
+        number: 13,
         shortTitle: "Views និង Indexed Views",
-        title: "មេរៀនទី ១១៖ Views និងការរៀបចំទិដ្ឋភាពទិន្នន័យ",
+        title: "មេរៀនទី ១៣៖ Views និងការរៀបចំទិដ្ឋភាពទិន្នន័យ",
         level: "កម្រិតមធ្យម",
         duration: "២០ នាទី",
         summary: "រៀនបង្កើត Virtual Tables ដោយ CREATE OR ALTER VIEW, ការពាររចនាសម្ព័ន្ធដោយ WITH SCHEMABINDING, WITH CHECK OPTION និងបង្កើនល្បឿនដោយ Indexed View។",
@@ -130,10 +130,10 @@ GO`
         ]
       },
       {
-        id: "12-tsql-stored-procedures",
-        number: 12,
+        id: "14-tsql-stored-procedures",
+        number: 14,
         shortTitle: "T-SQL Scripting & Stored Procedures",
-        title: "មេរៀនទី ១២៖ អថេរ លក្ខខណ្ឌ រង្វិលជុំ និង Stored Procedures",
+        title: "មេរៀនទី ១៤៖ អថេរ លក្ខខណ្ឌ រង្វិលជុំ និង Stored Procedures",
         level: "កម្រិតមធ្យម",
         duration: "៣០ នាទី",
         summary: "រៀនសរសេរ T-SQL Control Flow (DECLARE, IF/ELSE, WHILE), Temp Tables (#Temp) vs Table Variables (@Var) និងការបង្កើត Stored Procedures ជាមួយ Input/Output Parameters។",
@@ -284,10 +284,10 @@ SELECT @CreatedID AS NewlyCreatedCustomerID;`
         ]
       },
       {
-        id: "13-functions-and-triggers",
-        number: 13,
+        id: "15-functions-and-triggers",
+        number: 15,
         shortTitle: "Functions (UDF) និង Triggers",
-        title: "មេរៀនទី ១៣៖ User-Defined Functions (UDF) និង Triggers",
+        title: "មេរៀនទី ១៥៖ User-Defined Functions (UDF) និង Triggers",
         level: "កម្រិតមធ្យម",
         duration: "២៥ នាទី",
         summary: "បង្កើត Scalar Function, Inline Table-Valued Function (iTVF), ប្រៀបធៀប Function vs Stored Procedure និងបង្កើត DML Trigger សម្រាប់កត់ត្រា Audit Log ស្វ័យប្រវត្តិ។",
@@ -428,10 +428,10 @@ SELECT * FROM dbo.ProductPriceAudit;`
         ]
       },
       {
-        id: "14-transactions-error-concurrency",
-        number: 14,
+        id: "16-transactions-error-concurrency",
+        number: 16,
         shortTitle: "Transactions, ACID & Error Handling",
-        title: "មេរៀនទី ១៤៖ Transactions, ACID, Error Handling និង Concurrency",
+        title: "មេរៀនទី ១៦៖ Transactions, ACID, Error Handling និង Concurrency",
         level: "កម្រិតខ្ពស់",
         duration: "៣០ នាទី",
         summary: "ធានាសុវត្ថិភាពប្រតិបត្តិការហិរញ្ញវត្ថុដោយ ACID Transactions, TRY...CATCH, XACT_ABORT, ការយល់ដឹងពី Isolation Levels, Blocking និងការការពារ Deadlocks។",

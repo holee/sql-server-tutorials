@@ -9,10 +9,10 @@
     description: "ជំនាញកម្រិតអ្នកជំនាញ DBA៖ B-Tree Indexes, Execution Plans, SARGable Queries, សុវត្ថិភាព Logins/Users/Roles, Data Masking និង Backup/Restore ពេញលេញ។",
     lessons: [
       {
-        id: "15-indexes-performance-tuning",
-        number: 15,
+        id: "17-indexes-performance-tuning",
+        number: 17,
         shortTitle: "Indexes និង Performance Tuning",
-        title: "មេរៀនទី ១៥៖ Indexes និងការបង្កើនល្បឿន Query (Performance Tuning)",
+        title: "មេរៀនទី ១៧៖ Indexes និងការបង្កើនល្បឿន Query (Performance Tuning)",
         level: "កម្រិតខ្ពស់",
         duration: "៣០ នាទី",
         summary: "យល់ដឹងពី B-Tree Index, Clustered vs Non-Clustered Index, Covering Index (INCLUDE), ការអាន Execution Plan, SARGable Queries និងការថែទាំ Index។",
@@ -126,10 +126,10 @@ SELECT ProductName FROM dbo.Products WHERE ProductName LIKE N'កុំព្យ
         ]
       },
       {
-        id: "16-security-logins-users-roles",
-        number: 16,
+        id: "18-security-logins-users-roles",
+        number: 18,
         shortTitle: "សុវត្ថិភាព Logins, Users, Roles & Masking",
-        title: "មេរៀនទី ១៦៖ សុវត្ថិភាព Database (Logins, Users, Roles & Data Protection)",
+        title: "មេរៀនទី ១៨៖ សុវត្ថិភាព Database (Logins, Users, Roles & Data Protection)",
         level: "កម្រិតខ្ពស់",
         duration: "២៥ នាទី",
         summary: "យល់ពីគំរូសុវត្ថិភាព ២ កម្រិត (Server Login vs Database User), ការផ្តល់សិទ្ធិ GRANT/REVOKE/DENY, Principle of Least Privilege និង Dynamic Data Masking (DDM)។",
@@ -239,10 +239,10 @@ ALTER COLUMN Phone ADD MASKED WITH (FUNCTION = 'partial(3, "-XXX-", 2)');
         ]
       },
       {
-        id: "17-backup-restore-maintenance",
-        number: 17,
+        id: "19-backup-restore-maintenance",
+        number: 19,
         shortTitle: "Backup, Restore & Disaster Recovery",
-        title: "មេរៀនទី ១៧៖ ការបម្រុងទុក និងស្តារទិន្នន័យ (Backup & Restore)",
+        title: "មេរៀនទី ១៩៖ ការបម្រុងទុក និងស្តារទិន្នន័យ (Backup & Restore)",
         level: "កម្រិតខ្ពស់",
         duration: "២៥ នាទី",
         summary: "រៀន Recovery Models (SIMPLE/FULL), ប្រភេទ Backup ទាំង ៣ (Full, Differential, Log), Point-in-Time Restore (STOPAT) និងយុទ្ធសាស្ត្រ Backup 3-2-1។",
